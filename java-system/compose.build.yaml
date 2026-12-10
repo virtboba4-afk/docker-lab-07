@@ -1,0 +1,8 @@
+# Только сборка оптимизированных образов (используется для замеров заданий 2-3)
+services:
+  demo-rest:
+    build: { context: ., dockerfile: demo-rest/Dockerfile }
+    image: books/demo-rest:opt
+  audit-service:
+    build: { context: ., dockerfile: audit-service/Dockerfile }
+    image: books/audit-service:opt

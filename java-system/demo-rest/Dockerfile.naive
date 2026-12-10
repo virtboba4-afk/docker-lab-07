@@ -1,0 +1,7 @@
+# Задание 1: наивный вариант. Одна стадия: Maven + JDK, исходники и сборка в итоговом образе.
+FROM maven:3.9.11-eclipse-temurin-21
+WORKDIR /app
+COPY . .
+RUN mvn -B install -DskipTests -pl demo-rest -am
+EXPOSE 8080
+CMD ["sh", "-c", "java -jar demo-rest/target/demo-rest-*.jar"]

@@ -1,0 +1,41 @@
+$ docker image ls books/*
+IMAGE                       ID             DISK USAGE   CONTENT SIZE   EXTRA
+books/audit-service:naive   c4e91a0e40bc       1.08GB          368MB        
+books/audit-service:opt     743d7bbd9781        351MB          103MB   U    
+books/demo-rest:naive       9f5ac0310e1c       1.38GB          509MB        
+books/demo-rest:opt         75d3838eac49        454MB          152MB   U    
+books/demo-rest:naive layers=13
+books/demo-rest:opt layers=12
+books/audit-service:naive layers=13
+books/audit-service:opt layers=12
+
+$ docker image history books/demo-rest:opt (непустые слои)
+12.3kB	COPY /hc/HealthCheck.class /hc/ # buildkit
+65.5kB	COPY /extracted/application/ ./ # buildkit
+4.1kB	COPY /extracted/snapshot-dependencies/ ./ # buildkit
+4.1kB	COPY /extracted/spring-boot-loader/ ./ # buildkit
+83.6MB	COPY /extracted/dependencies/ ./ # buildkit
+8.19kB	WORKDIR /app
+32.8kB	RUN /bin/sh -c addgroup -S app && adduser -S -G app -H -h /app app # buildkit
+12.3kB	COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
+12.3kB	RUN /bin/sh -c set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
+165MB	RUN /bin/sh -c set -eux;     ARCH="$(apk --print-arch)";     case "${ARCH}" in        aarch64)          ESUM='0236751150c82f1ef91be8cc32a36091a9
+44MB	RUN /bin/sh -c set -eux;     apk add --no-cache         fontconfig ttf-dejavu         gnupg         ca-certificates p11-kit-trust         musl-lo
+9.09MB	ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
+
+$ docker stats --no-stream
+NAME                    MEM USAGE / LIMIT
+books-demo-rest-1       215.6MiB / 256MiB
+books-audit-service-1   154.5MiB / 256MiB
+books-rabbitmq-1        110.4MiB / 23.02GiB
+
+$ docker exec books-demo-rest-1 ... (нет ли JDK, Maven, исходников)
+app.jar
+lib
+ls: cannot access '/src': No such file or directory
+Picked up JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=75 -Djava.io.tmpdir=/tmp
+$ docker exec books-audit-service-1 ... (нет ли JDK, Maven, исходников)
+app.jar
+lib
+ls: cannot access '/src': No such file or directory
+Picked up JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=75 -Djava.io.tmpdir=/tmp

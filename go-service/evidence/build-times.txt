@@ -1,0 +1,5 @@
+v1 rc=0 time=40.3s
+v2 rc=0 time=37.5s
+v3 rc=0 time=29.3s
+v4 rc=0 time=29.1s
+v5 rc=0 time=30.9s

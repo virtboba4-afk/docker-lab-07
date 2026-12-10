@@ -1,0 +1,9 @@
+$ curl -X POST http://localhost:8080/api/authors  {firstName: E2E-045159}
+HTTP 201
+$ curl http://localhost:8081/api/audit?limit=3
+{"totalEntries":2,"showing":2,"entries":[{"sequenceNumber":2,"eventId":"71cd455a-39d1-4618-b259-3c451545533e","eventType":"author.created","source":"demo-rest","eventTimestamp":"2026-12-10T23:52:00.130026089Z","receivedAt":"2026-12-10T23:52:00.133725214Z","description":"Создан автор «E2E-045159 Test» (национальность: RU)"},{"sequenceNumber":1,"eventId":"c42b0cc9-1345-4b53-a995-e6f5d5312da9","eventType":"author.created","source":"demo-rest","eventTimestamp":"2026-12-10T23:51:42.922774438Z","receivedAt":"2026-12-10T23:51:43.064390096Z","description":"Создан автор «Lev Tolstoy» (национальность: null)"}]}
+$ docker compose logs demo-rest | grep 'Событие отправлено' | tail -1
+2026-12-10T23:52:00.130Z  INFO 19 --- [demo-rest] [nio-8080-exec-6] e.r.d.d.event.AuthorEventPublisher       : Событие отправлено: author.created [eventId=71cd455a-39d1-4618-b259-3c451545533e]
+$ docker compose logs audit-service | grep AUDIT | tail -1
+2026-12-10T23:52:00.133Z  INFO 19 --- [audit-service] [ntContainer#0-2] e.r.d.a.listener.AuditEventListener      : [AUDIT #2] author.created | Создан автор «E2E-045159 Test» (национальность: RU)
+RESULT: OK — событие E2E-045159 дошло до audit-service

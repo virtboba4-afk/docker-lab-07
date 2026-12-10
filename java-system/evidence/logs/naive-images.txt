@@ -1,0 +1,39 @@
+$ docker image ls books/*
+IMAGE                       ID             DISK USAGE   CONTENT SIZE   EXTRA
+books/audit-service:naive   f5d1ddd2dd9f       1.08GB          368MB   U    
+books/demo-rest:naive       9783ae7bcdbd       1.38GB          509MB   U    
+
+$ docker image inspect books/demo-rest:naive --format '{{len .RootFS.Layers}}'
+13
+
+$ docker image inspect books/audit-service:naive --format '{{len .RootFS.Layers}}'
+13
+
+$ docker image history books/demo-rest:naive --format "{{.Size}}\t{{.CreatedBy}}" (непустые слои)
+314MB	RUN /bin/sh -c mvn -B install -DskipTests -pl demo-rest -am # buildkit
+1.22MB	COPY . . # buildkit
+8.19kB	WORKDIR /app
+12.3kB	RUN /bin/sh -c ln -s ${MAVEN_HOME}/bin/mvn /usr/bin/mvn # buildkit
+4.1kB	COPY /usr/share/maven/ref/settings-docker.xml /usr/share/maven/ref/settings-docker.xml # buildkit
+20.5kB	COPY /usr/local/bin/mvn-entrypoint.sh /usr/local/bin/mvn-entrypoint.sh # buildkit
+11MB	COPY /usr/share/maven /usr/share/maven # buildkit
+78.3MB	RUN /bin/sh -c apt-get update   && apt-get install -y ca-certificates curl git openssh-client --no-install-recommends   && rm -rf /var/lib/apt/lists/* # 
+12.3kB	COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
+12.3kB	RUN /bin/sh -c set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s
+308MB	RUN /bin/sh -c set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='810d3773df7e0d6c4394e4e244b264c8b30e0
+68.8MB	RUN /bin/sh -c set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget     
+87.6MB	/bin/sh -c #(nop) ADD file:ddf1aa62235de6657123492b19d27d937c25668011b5ebf923a3f019200f8540 in / 
+
+$ docker stats --no-stream (в покое)
+NAME                          MEM USAGE / LIMIT     CPU %
+books-naive-demo-rest-1       402MiB / 23.02GiB     0.10%
+books-naive-audit-service-1   303.1MiB / 23.02GiB   0.15%
+books-naive-rabbitmq-1        120.9MiB / 23.02GiB   0.13%
+
+$ docker stop books-naive-demo-rest-1   # 3604 ms
+$ docker stop books-naive-audit-service-1   # 3626 ms
+$ docker stop books-naive-rabbitmq-1   # 1758 ms
+
+$ docker inspect --format "{{.State.ExitCode}}" (после stop)
+demo-rest exit=137
+audit-service exit=137

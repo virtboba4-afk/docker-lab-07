@@ -1,0 +1,14 @@
+== контекст наивной сборки (без .dockerignore):
+#5 transferring context: 2B done
+#7 transferring context: 242.44kB 0.1s done
+== контекст оптимизированной сборки (Dockerfile.dockerignore, белый список):
+#11 transferring context: 2.75kB 0.0s done
+#12 transferring context: 148.57kB 0.0s done
+
+$ docker stop books-demo-rest-1   # 849 ms, exit=143
+$ docker stop books-audit-service-1   # 1235 ms, exit=143
+$ docker stop books-rabbitmq-1   # 1732 ms, exit=0
+
+$ docker logs books-demo-rest-1 | tail (graceful shutdown)
+2026-12-10T23:58:44.529Z  INFO 1 --- [demo-rest] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-10T23:58:44.532Z  INFO 1 --- [demo-rest] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete

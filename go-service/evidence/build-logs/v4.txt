@@ -1,0 +1,76 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.v4
+#1 transferring dockerfile: 664B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.24-alpine3.20
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 142B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [builder 1/7] FROM docker.io/library/golang:1.24-alpine3.20@sha256:9f98e9893fbc798c710f3432baa1e0ac6127799127c3101d2c263c3a954f0abe
+#5 resolve docker.io/library/golang:1.24-alpine3.20@sha256:9f98e9893fbc798c710f3432baa1e0ac6127799127c3101d2c263c3a954f0abe 0.0s done
+#5 DONE 0.0s
+
+#5 [builder 1/7] FROM docker.io/library/golang:1.24-alpine3.20@sha256:9f98e9893fbc798c710f3432baa1e0ac6127799127c3101d2c263c3a954f0abe
+#5 CACHED
+
+#4 [internal] load build context
+#4 transferring context: 113B done
+#4 DONE 0.0s
+
+#6 [builder 2/7] RUN addgroup -S appgroup && adduser -S appuser -G appgroup     && apk add --no-cache ca-certificates tzdata
+#6 0.248 fetch https://dl-cdn.alpinelinux.org/alpine/v3.20/main/x86_64/APKINDEX.tar.gz
+#6 0.766 fetch https://dl-cdn.alpinelinux.org/alpine/v3.20/community/x86_64/APKINDEX.tar.gz
+#6 1.132 (1/1) Installing tzdata (2026b-r0)
+#6 1.239 OK: 10 MiB in 16 packages
+#6 DONE 1.4s
+
+#7 [builder 3/7] WORKDIR /app
+#7 DONE 0.1s
+
+#8 [builder 4/7] COPY go.mod go.sum ./
+#8 DONE 0.1s
+
+#9 [builder 5/7] RUN go mod download
+#9 DONE 6.6s
+
+#10 [builder 6/7] COPY . .
+#10 DONE 0.2s
+
+#11 [builder 7/7] RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /server
+#11 DONE 17.9s
+
+#12 [stage-1 1/5] COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+#12 DONE 0.0s
+
+#13 [stage-1 2/5] COPY --from=builder /usr/share/zoneinfo /usr/share/zoneinfo
+#13 DONE 0.1s
+
+#14 [stage-1 3/5] COPY --from=builder /etc/passwd /etc/passwd
+#14 DONE 0.1s
+
+#15 [stage-1 4/5] COPY --from=builder /etc/group /etc/group
+#15 DONE 0.1s
+
+#16 [stage-1 5/5] COPY --from=builder --chown=appuser:appgroup --chmod=755 /server /server
+#16 DONE 0.1s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 0.6s done
+#17 exporting manifest sha256:bb950cdaf56a4a45ea7be3941f26cada22a3e6dd621e6c63ba122ec32d82308c 0.0s done
+#17 exporting config sha256:d705776a098d92981725c94d4d22f5da35fb198cef16d7a7f34e0cf27aa5123b 0.0s done
+#17 exporting attestation manifest sha256:27af85195673210af6a76b48f2aa19bb839058c78fafcad9ea5b2618cbc5fe92 0.0s done
+#17 exporting manifest list sha256:c8bc8e2322c473f46b6dc3f3ecd26bfd04e7dcdedf5572245b8d5b23e8783476 0.0s done
+#17 naming to docker.io/library/go-service:v4
+#17 naming to docker.io/library/go-service:v4 done
+#17 unpacking to docker.io/library/go-service:v4
+#17 unpacking to docker.io/library/go-service:v4 0.3s done
+#17 DONE 1.1s

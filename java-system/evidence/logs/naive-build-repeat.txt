@@ -1,0 +1,72 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+ Image books/audit-service:naive Building 
+ Image books/demo-rest:naive Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.19kB 0.0s done
+#1 DONE 0.0s
+
+#2 [demo-rest internal] load build definition from Dockerfile.naive
+#2 transferring dockerfile: 384B done
+#2 DONE 0.0s
+
+#3 [audit-service internal] load build definition from Dockerfile.naive
+#3 transferring dockerfile: 396B done
+#3 DONE 0.0s
+
+#4 [audit-service internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#4 DONE 0.1s
+
+#5 [audit-service internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [audit-service 1/4] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#6 resolve docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237 0.0s done
+#6 DONE 0.0s
+
+#7 [demo-rest internal] load build context
+#7 transferring context: 11.60kB 0.0s done
+#7 transferring context: 11.60kB 0.0s done
+#7 DONE 0.0s
+
+#8 [demo-rest 2/4] WORKDIR /app
+#8 CACHED
+
+#9 [demo-rest 3/4] COPY . .
+#9 CACHED
+
+#10 [audit-service 4/4] RUN mvn -B install -DskipTests -pl audit-service -am
+#10 CACHED
+
+#11 [demo-rest 4/4] RUN mvn -B install -DskipTests -pl demo-rest -am
+#11 CACHED
+
+#12 [audit-service] exporting to image
+#12 exporting layers 0.0s done
+#12 exporting manifest sha256:accd1230a588234ecb24c903bf27acdbd7e450a9d09079eea9fc699cfbbc645f done
+#12 exporting config sha256:5f9508d7768c9b6d5a4b88ebc9bae9572aae562adbe2a7ce375adc70cacaab3f done
+#12 exporting attestation manifest sha256:08574a020c65e8fab2c34050a77ec7cc9e19eed067dc83d95d00f65a62547129
+#12 exporting attestation manifest sha256:08574a020c65e8fab2c34050a77ec7cc9e19eed067dc83d95d00f65a62547129 0.1s done
+#12 exporting manifest list sha256:c4e91a0e40bc0b27842e38747b1b570b484bbe053498ff2b5cba8e6dcd7355c1 0.0s done
+#12 naming to docker.io/books/audit-service:naive done
+#12 unpacking to docker.io/books/audit-service:naive
+#12 unpacking to docker.io/books/audit-service:naive 0.0s done
+#12 DONE 0.2s
+
+#13 [demo-rest] exporting to image
+#13 exporting layers 0.0s done
+#13 exporting manifest sha256:3e7ba19d38aa33eb4f2054fe94d89da8fad0f1dc0182f3fdd227ab1f82ff22bd done
+#13 exporting config sha256:68483f07487ae440e95b6aa6c0baca9540e147c0ebd2e463dc1d76b278833933 0.0s done
+#13 exporting attestation manifest sha256:41272752fa4ce33b5213078b3a291304a4c05e185e78c4cdce22e9af9a92a69d 0.1s done
+#13 exporting manifest list sha256:9f5ac0310e1c9c4518a6a5b3c0b4abd22a87ba64a10d4e00654690753909fff0 0.0s done
+#13 naming to docker.io/books/demo-rest:naive done
+#13 unpacking to docker.io/books/demo-rest:naive 0.0s done
+#13 DONE 0.3s
+
+#14 [audit-service] resolving provenance for metadata file
+#14 DONE 0.0s
+
+#15 [demo-rest] resolving provenance for metadata file
+#15 DONE 0.0s
+ Image books/audit-service:naive Built 
+ Image books/demo-rest:naive Built 

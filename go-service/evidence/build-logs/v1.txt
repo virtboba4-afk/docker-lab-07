@@ -1,0 +1,55 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.v1
+#1 transferring dockerfile: 181B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.24
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 142B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/golang:1.24@sha256:d2d2bc1c84f7e60d7d2438a3836ae7d0c847f4888464e7ec9ba3a1339a1ee804
+#5 resolve docker.io/library/golang:1.24@sha256:d2d2bc1c84f7e60d7d2438a3836ae7d0c847f4888464e7ec9ba3a1339a1ee804
+#5 ...
+
+#4 [internal] load build context
+#4 transferring context: 113B done
+#4 DONE 0.1s
+
+#5 [1/6] FROM docker.io/library/golang:1.24@sha256:d2d2bc1c84f7e60d7d2438a3836ae7d0c847f4888464e7ec9ba3a1339a1ee804
+#5 resolve docker.io/library/golang:1.24@sha256:d2d2bc1c84f7e60d7d2438a3836ae7d0c847f4888464e7ec9ba3a1339a1ee804 0.0s done
+#5 DONE 0.3s
+
+#6 [2/6] WORKDIR /app
+#6 DONE 0.1s
+
+#7 [3/6] COPY go.mod go.sum ./
+#7 DONE 0.1s
+
+#8 [4/6] RUN go mod download
+#8 DONE 6.5s
+
+#9 [5/6] COPY . .
+#9 DONE 0.2s
+
+#10 [6/6] RUN go build -o /server
+#10 DONE 20.5s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 6.4s done
+#11 exporting manifest sha256:d44d9df4be5c64e9c162d0871008f5ae230812e7524de3aa4ece4c771faed14d 0.0s done
+#11 exporting config sha256:a0184a1db6ba223e175be128629bf898b5b5a10a1c42b7c19a319f56308b8f76 0.0s done
+#11 exporting attestation manifest sha256:9b985623068ac2f304d21680160baa13a6ac3782a6380ffdc4b2b7ca0ce17806 0.0s done
+#11 exporting manifest list sha256:850230fa0c797449af8a35a921543517aec711f0b9146bd1f944e49924c0519a
+#11 exporting manifest list sha256:850230fa0c797449af8a35a921543517aec711f0b9146bd1f944e49924c0519a 0.0s done
+#11 naming to docker.io/library/go-service:v1 done
+#11 unpacking to docker.io/library/go-service:v1
+#11 unpacking to docker.io/library/go-service:v1 5.0s done
+#11 DONE 11.6s

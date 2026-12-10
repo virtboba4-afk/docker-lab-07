@@ -1,0 +1,59 @@
+===== go-service:v3
+$ curl http://localhost:8080/health
+{"status":"healthy","version":"1.0.0","uptime_seconds":2}
+$ curl http://localhost:8080/ready
+{"status":"ready"}
+$ curl http://localhost:8080/metrics
+{"goroutines":5,"memory_usage_mb":0,"cpu_cores":16}
+$ docker container logs svc
+[GIN] 2026/12/10 - 23:41:55 | 200 |      58.041µs |      172.17.0.1 | GET      "/health"
+[GIN] 2026/12/10 - 23:41:55 | 200 |      72.278µs |      172.17.0.1 | GET      "/ready"
+[GIN] 2026/12/10 - 23:41:56 | 200 |     495.865µs |      172.17.0.1 | GET      "/metrics"
+$ docker image inspect --format '{{.Config.User}}'
+appuser
+$ docker container exec svc id
+uid=100(appuser) gid=101(appgroup) groups=101(appgroup)
+$ docker container exec svc sh
+shell-ok
+exit=0
+$ docker container stop svc   # 737 ms
+2026/12/10 23:41:57 Shutting down server...
+2026/12/10 23:41:57 Server exiting
+===== go-service:v4
+$ curl http://localhost:8080/health
+{"status":"healthy","version":"1.0.0","uptime_seconds":2}
+$ curl http://localhost:8080/ready
+{"status":"ready"}
+$ curl http://localhost:8080/metrics
+{"goroutines":5,"memory_usage_mb":0,"cpu_cores":16}
+$ docker container logs svc
+[GIN] 2026/12/10 - 23:42:02 | 200 |      58.294µs |      172.17.0.1 | GET      "/health"
+[GIN] 2026/12/10 - 23:42:02 | 200 |      67.943µs |      172.17.0.1 | GET      "/ready"
+[GIN] 2026/12/10 - 23:42:02 | 200 |     584.916µs |      172.17.0.1 | GET      "/metrics"
+$ docker image inspect --format '{{.Config.User}}'
+appuser
+$ docker container exec svc sh
+OCI runtime exec failed: exec failed: unable to start container process: exec: "sh": executable file not found in $PATH
+exit=127
+$ docker container stop svc   # 665 ms
+2026/12/10 23:42:03 Shutting down server...
+2026/12/10 23:42:03 Server exiting
+===== go-service:v5
+$ curl http://localhost:8080/health
+{"status":"healthy","version":"1.0.0","uptime_seconds":2}
+$ curl http://localhost:8080/ready
+{"status":"ready"}
+$ curl http://localhost:8080/metrics
+{"goroutines":5,"memory_usage_mb":0,"cpu_cores":16}
+$ docker container logs svc
+[GIN] 2026/12/10 - 23:42:07 | 200 |      67.111µs |      172.17.0.1 | GET      "/health"
+[GIN] 2026/12/10 - 23:42:08 | 200 |     118.101µs |      172.17.0.1 | GET      "/ready"
+[GIN] 2026/12/10 - 23:42:08 | 200 |     763.436µs |      172.17.0.1 | GET      "/metrics"
+$ docker image inspect --format '{{.Config.User}}'
+nonroot
+$ docker container exec svc sh
+OCI runtime exec failed: exec failed: unable to start container process: exec: "sh": executable file not found in $PATH
+exit=127
+$ docker container stop svc   # 674 ms
+2026/12/10 23:42:09 Shutting down server...
+2026/12/10 23:42:09 Server exiting

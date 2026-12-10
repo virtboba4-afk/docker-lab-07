@@ -1,0 +1,8 @@
+rebuild no changes: 80526 ms
+up -> both services answer 200: 10548 ms
+NAME                          IMAGE                              COMMAND                  SERVICE         CREATED          STATUS          PORTS
+books-naive-audit-service-1   books/audit-service:naive          "/usr/local/bin/mvn-…"   audit-service   10 seconds ago   Up 9 seconds    127.0.0.1:8081->8081/tcp
+books-naive-demo-rest-1       books/demo-rest:naive              "/usr/local/bin/mvn-…"   demo-rest       10 seconds ago   Up 9 seconds    127.0.0.1:8080->8080/tcp
+books-naive-rabbitmq-1        rabbitmq:4.3.6-management-alpine   "docker-entrypoint.s…"   rabbitmq        10 seconds ago   Up 10 seconds   127.0.0.1:15672->15672/tcp
+rebuild #1 (лог вне контекста): 75237 ms
+rebuild #2 (лог вне контекста): 1875 ms

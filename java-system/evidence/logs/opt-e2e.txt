@@ -1,0 +1,9 @@
+$ curl -X POST http://localhost:8080/api/authors  {firstName: E2E-045806}
+HTTP 201
+$ GET http://audit-service:8081/api/audit?limit=3
+{"entries":[{"sequenceNumber":1,"eventId":"5fa51b05-65a3-4a4c-8ca3-c2fbd6cea1da","eventType":"author.created","source":"demo-rest","eventTimestamp":"2026-12-10T23:58:07.076059650Z","receivedAt":"2026-12-10T23:58:07.257677177Z","description":"Создан автор «E2E-045806 Test» (национальность: RU)"}],"totalEntries":1,"showing":1}
+$ docker compose logs demo-rest | grep 'Событие отправлено' | tail -1
+2026-12-10T23:58:07.183Z  INFO 1 --- [demo-rest] [nio-8080-exec-3] e.r.d.d.event.AuthorEventPublisher       : Событие отправлено: author.created [eventId=5fa51b05-65a3-4a4c-8ca3-c2fbd6cea1da]
+$ docker compose logs audit-service | grep AUDIT | tail -1
+2026-12-10T23:58:07.257Z  INFO 1 --- [audit-service] [ntContainer#0-1] e.r.d.a.listener.AuditEventListener      : [AUDIT #1] author.created | Создан автор «E2E-045806 Test» (национальность: RU)
+RESULT: OK — событие E2E-045806 дошло до audit-service

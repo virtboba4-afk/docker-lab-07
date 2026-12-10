@@ -1,0 +1,6 @@
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+go-service:v1   850230fa0c79       1.92GB          451MB        
+go-service:v2   d97c33ac599a        998MB          209MB        
+go-service:v3   1b4f81151873       32.8MB         8.85MB        
+go-service:v4   c8bc8e2322c4       20.7MB         5.21MB        
+go-service:v5   ae4b0dd446f2       24.8MB         5.65MB        

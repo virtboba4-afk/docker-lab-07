@@ -1,0 +1,7 @@
+# Контекст сборки audit-service — корень java-system, нужен только контракт событий.
+**
+!books-events-contract/pom.xml
+!books-events-contract/src/main/**
+!audit-service/pom.xml
+!audit-service/src/main/**
+!docker/healthcheck/**

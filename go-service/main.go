@@ -13,7 +13,8 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-const version = "1.0.0"
+// Версия по умолчанию; в Kubernetes переопределяется переменной APP_VERSION (лаба 08)
+var version = getEnv("APP_VERSION", "1.0.0")
 
 var startTime = time.Now()
 

@@ -1,0 +1,94 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.badorder
+#1 transferring dockerfile: 2.11kB done
+#1 DONE 0.1s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#5 DONE 0.6s
+
+#4 [internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#4 DONE 0.6s
+
+#6 [stage-1 1/8] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#6 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.0s done
+#6 DONE 0.1s
+
+#7 [build  1/10] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#7 resolve docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237 0.0s done
+#7 DONE 0.1s
+
+#8 [internal] load build context
+#8 transferring context: 11.11kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build  2/10] WORKDIR /src
+#9 CACHED
+
+#10 [build  3/10] COPY books-api-contract books-api-contract
+#10 CACHED
+
+#11 [build  4/10] COPY books-events-contract books-events-contract
+#11 CACHED
+
+#12 [build  5/10] COPY demo-rest demo-rest
+#12 DONE 0.1s
+
+#13 [build  6/10] RUN mvn -B -q -f books-api-contract/pom.xml dependency:go-offline  && mvn -B -q -f books-events-contract/pom.xml dependency:go-offline  && mvn -B -q -f demo-rest/pom.xml dependency:go-offline -DexcludeGroupIds=edu.rutmiit.demo
+#13 DONE 367.5s
+
+#14 [build  7/10] RUN mvn -B -q -f books-api-contract/pom.xml install -DskipTests  && mvn -B -q -f books-events-contract/pom.xml install -DskipTests
+#14 DONE 7.1s
+
+#15 [build  8/10] RUN mvn -B -q -f demo-rest/pom.xml package -DskipTests  && cp demo-rest/target/demo-rest-*.jar /app.jar  && java -Djarmode=tools -jar /app.jar extract --layers --destination /extracted
+#15 DONE 4.8s
+
+#16 [build  9/10] COPY docker/healthcheck/HealthCheck.java /hc/
+#16 DONE 0.1s
+
+#17 [build 10/10] RUN javac -d /hc /hc/HealthCheck.java
+#17 DONE 0.7s
+
+#18 [stage-1 2/8] RUN addgroup -S app && adduser -S -G app -H -h /app app
+#18 CACHED
+
+#19 [stage-1 3/8] WORKDIR /app
+#19 CACHED
+
+#20 [stage-1 4/8] COPY --from=build /extracted/dependencies/ ./
+#20 DONE 0.2s
+
+#21 [stage-1 5/8] COPY --from=build /extracted/spring-boot-loader/ ./
+#21 DONE 0.1s
+
+#22 [stage-1 6/8] COPY --from=build /extracted/snapshot-dependencies/ ./
+#22 DONE 0.1s
+
+#23 [stage-1 7/8] COPY --from=build /extracted/application/ ./
+#23 DONE 0.1s
+
+#24 [stage-1 8/8] COPY --from=build /hc/HealthCheck.class /hc/
+#24 DONE 0.1s
+
+#25 exporting to image
+#25 exporting layers
+#25 exporting layers 1.8s done
+#25 exporting manifest sha256:6cb54600f0b66fa365917b234c16f96d716caae3f1bc819331806fbeef2998a1 0.0s done
+#25 exporting config sha256:a1ee9fd0c2d6d9e12ac270518a2225d7350f028d06fdbfe596243cbdd10e3bbd 0.0s done
+#25 exporting attestation manifest sha256:c9a6019516cc21d5f46ceea5f1077083b182544c506423fbfe15da306394d52a 0.0s done
+#25 exporting manifest list sha256:a09651779c2299f32dd46e13d65dda8f02e58ddd35b2a0bc934832387f5086e8 0.0s done
+#25 naming to docker.io/books/demo-rest:order-test
+#25 naming to docker.io/books/demo-rest:order-test done
+#25 unpacking to docker.io/books/demo-rest:order-test
+#25 unpacking to docker.io/books/demo-rest:order-test 0.5s done
+#25 DONE 2.5s

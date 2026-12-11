@@ -1,0 +1,44 @@
+===== books/demo-rest:naive
+javac   /opt/java/openjdk/bin/javac
+jar     /opt/java/openjdk/bin/jar
+jshell  /opt/java/openjdk/bin/jshell
+mvn     /usr/bin/mvn
+git     /usr/bin/git
+*.java файлов: 56
+pom.xml файлов: 5
+.m2: 219M
+java: OpenJDK Runtime Environment Temurin-21.0.9+10 (build 21.0.9+10-LTS)
+user: root
+===== books/demo-rest:opt
+javac   нет
+jar     нет
+jshell  нет
+mvn     нет
+git     нет
+*.java файлов: 0
+pom.xml файлов: 0
+.m2: 
+java: OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+user: app
+===== books/audit-service:naive
+javac   /opt/java/openjdk/bin/javac
+jar     /opt/java/openjdk/bin/jar
+jshell  /opt/java/openjdk/bin/jshell
+mvn     /usr/bin/mvn
+git     /usr/bin/git
+*.java файлов: 56
+pom.xml файлов: 5
+.m2: 118M
+java: OpenJDK Runtime Environment Temurin-21.0.9+10 (build 21.0.9+10-LTS)
+user: root
+===== books/audit-service:opt
+javac   нет
+jar     нет
+jshell  нет
+mvn     нет
+git     нет
+*.java файлов: 0
+pom.xml файлов: 0
+.m2: 
+java: OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+user: app

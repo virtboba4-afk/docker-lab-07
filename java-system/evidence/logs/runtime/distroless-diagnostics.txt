@@ -1,0 +1,35 @@
+===== Поломка: SPRING_RABBITMQ_HOST=rabbit-mq (опечатка), образ books/demo-rest:rt-distroless
+--- Симптом
+POST /api/authors -> HTTP 201, 4.329557s
+событие Broken в аудите: 0
+
+--- Шаг 0: зайти внутрь нельзя
+$ docker exec broken sh
+OCI runtime exec failed: exec failed: unable to start container process: exec: "sh": executable file not found in $PATH
+
+--- Шаг 1: логи
+2026-12-11T00:48:16.158Z ERROR 1 --- [demo-rest] [nio-8080-exec-9] e.r.d.d.event.AuthorEventPublisher       : Не удалось отправить событие author.created: java.net.UnknownHostException: rabbit-mq: No addre
+
+--- Шаг 2: конфигурация снаружи
+$ docker inspect broken (Env)
+SPRING_RABBITMQ_HOST=rabbit-mq
+
+--- Шаг 3: отладочный контейнер в пространствах имён сломанного (сеть + процессы)
+$ docker run --rm --network container:broken --pid container:broken busybox:1.36 ...
+# окружение процесса java (PID 1):
+sh: can't open /proc/1/environ: Permission denied
+# DNS из сети контейнера:
+Terminated
+Name:	rabbitmq
+Address: 172.23.0.2
+# порт брокера по правильному имени:
+rabbitmq (172.23.0.2:5672) open
+exit=0
+(nslookup rabbit-mq не получил ответа за 5 s — имя в сети не существует; rabbitmq разрешается)
+$ docker run --rm --pid container:broken --user 65532 busybox:1.36 sh -c "tr \0 \n < /proc/1/environ | grep RABBITMQ_HOST"   # тот же uid, что у java
+sh: can't open /proc/1/environ: Permission denied
+
+--- Причина: процесс получил SPRING_RABBITMQ_HOST=rabbit-mq; такого имени в сети books_backend нет, сервис брокера называется rabbitmq.
+--- Исправление: SPRING_RABBITMQ_HOST=rabbitmq, перезапуск
+POST /api/authors -> HTTP 201, 0.321142s
+событие Fixed в аудите: 1

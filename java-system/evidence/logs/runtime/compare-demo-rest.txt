@@ -1,0 +1,52 @@
+===== books/demo-rest:rt-alpine
+size: 454MB ; layers: 12
+time to first 200 on /api: 3768 ms
+Started DemoRestApplication in 2.713 seconds
+idle memory: 225.8MiB / 256MiB
+scripts/runtime-compare.sh: line 25: $2: unbound variable
+process user:  (Config.User=app)
+$ docker exec rt-demo-rest-alpine sh -c id
+uid=100(app) gid=101(app) groups=101(app)
+$ docker exec rt-demo-rest-alpine java -cp /hc HealthCheck http://localhost:8080/api  (exec-форма, как в HEALTHCHECK CMD [...])
+exit=0
+packages (apk): 73
+
+===== books/demo-rest:rt-ubuntu
+size: 615MB ; layers: 13
+time to first 200 on /api: 3666 ms
+Started DemoRestApplication in 2.337 seconds
+idle memory: 233.5MiB / 256MiB
+scripts/runtime-compare.sh: line 25: $2: unbound variable
+process user:  (Config.User=app)
+$ docker exec rt-demo-rest-ubuntu sh -c id
+uid=999(app) gid=999(app) groups=999(app)
+$ docker exec rt-demo-rest-ubuntu java -cp /hc HealthCheck http://localhost:8080/api  (exec-форма, как в HEALTHCHECK CMD [...])
+exit=0
+packages (dpkg): 140
+
+===== books/demo-rest:rt-distroless
+size: 420MB ; layers: 36
+time to first 200 on /api: 3761 ms
+Started DemoRestApplication in 2.452 seconds
+idle memory: 232.6MiB / 256MiB
+scripts/runtime-compare.sh: line 25: $2: unbound variable
+process user:  (Config.User=nonroot)
+$ docker exec rt-demo-rest-distroless sh -c id
+OCI runtime exec failed: exec failed: unable to start container process: exec: "sh": executable file not found in $PATH
+$ docker exec rt-demo-rest-distroless /usr/bin/java -cp /hc HealthCheck http://localhost:8080/api  (exec-форма, как в HEALTHCHECK CMD [...])
+exit=0
+packages (dpkg status.d, считается снаружи): 41
+
+===== books/demo-rest:rt-jlink
+size: 296MB ; layers: 9
+time to first 200 on /api: 3764 ms
+Started DemoRestApplication in 2.529 seconds
+idle memory: 227.5MiB / 256MiB
+scripts/runtime-compare.sh: line 25: $2: unbound variable
+process user:  (Config.User=app)
+$ docker exec rt-demo-rest-jlink sh -c id
+uid=100(app) gid=101(app) groups=101(app)
+$ docker exec rt-demo-rest-jlink java -cp /hc HealthCheck http://localhost:8080/api  (exec-форма, как в HEALTHCHECK CMD [...])
+exit=0
+packages (apk): 14
+

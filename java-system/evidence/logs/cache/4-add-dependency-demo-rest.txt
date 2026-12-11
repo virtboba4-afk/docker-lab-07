@@ -1,0 +1,187 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+ Image books/demo-rest:opt Building 
+ Image books/audit-service:opt Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.17kB 0.0s done
+#1 DONE 0.0s
+
+#2 [audit-service internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.74kB done
+#2 DONE 0.0s
+
+#3 [demo-rest internal] load build definition from Dockerfile
+#3 transferring dockerfile: 3.11kB done
+#3 DONE 0.0s
+
+#4 [demo-rest] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#4 DONE 0.3s
+
+#5 [audit-service] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#5 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#5 CACHED
+
+#6 [demo-rest internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#6 DONE 0.2s
+
+#7 [audit-service internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#7 DONE 0.3s
+
+#8 [audit-service internal] load build context
+#8 DONE 0.0s
+
+#9 [audit-service build  1/11] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#9 resolve docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#9 resolve docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237 0.0s done
+#9 DONE 0.1s
+
+#10 [demo-rest stage-1 1/8] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#10 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.0s done
+#10 DONE 0.1s
+
+#8 [audit-service internal] load build context
+#8 transferring context: 2.75kB 0.0s done
+#8 DONE 0.0s
+
+#11 [demo-rest internal] load build context
+#11 transferring context: 14.23kB 0.0s done
+#11 DONE 0.0s
+
+#12 [demo-rest build  3/13] COPY books-api-contract/pom.xml books-api-contract/
+#12 CACHED
+
+#13 [demo-rest build  4/13] COPY books-events-contract/pom.xml books-events-contract/
+#13 CACHED
+
+#14 [audit-service stage-1 4/8] COPY --from=build /extracted/dependencies/ ./
+#14 CACHED
+
+#15 [audit-service build  7/11] RUN mvn -B -q -f books-events-contract/pom.xml install -DskipTests
+#15 CACHED
+
+#16 [audit-service stage-1 6/8] COPY --from=build /extracted/snapshot-dependencies/ ./
+#16 CACHED
+
+#17 [audit-service build  4/11] COPY audit-service/pom.xml audit-service/
+#17 CACHED
+
+#18 [audit-service stage-1 3/8] WORKDIR /app
+#18 CACHED
+
+#19 [audit-service build  8/11] COPY audit-service/src audit-service/src
+#19 CACHED
+
+#20 [audit-service stage-1 2/8] RUN addgroup -S app && adduser -S -G app -H -h /app app
+#20 CACHED
+
+#21 [audit-service stage-1 5/8] COPY --from=build /extracted/spring-boot-loader/ ./
+#21 CACHED
+
+#22 [audit-service build 11/11] RUN javac -d /hc /hc/HealthCheck.java
+#22 CACHED
+
+#23 [audit-service build  2/11] WORKDIR /src
+#23 CACHED
+
+#24 [audit-service build  9/11] RUN mvn -B -q -f audit-service/pom.xml package -DskipTests  && cp audit-service/target/audit-service-*.jar /app.jar  && java -Djarmode=tools -jar /app.jar extract --layers --destination /extracted
+#24 CACHED
+
+#25 [audit-service build 10/11] COPY docker/healthcheck/HealthCheck.java /hc/
+#25 CACHED
+
+#26 [audit-service stage-1 7/8] COPY --from=build /extracted/application/ ./
+#26 CACHED
+
+#27 [audit-service build  5/11] RUN mvn -B -q -f books-events-contract/pom.xml dependency:go-offline  && mvn -B -q -f audit-service/pom.xml dependency:go-offline -DexcludeGroupIds=edu.rutmiit.demo
+#27 CACHED
+
+#28 [audit-service build  6/11] COPY books-events-contract/src books-events-contract/src
+#28 CACHED
+
+#29 [audit-service build  3/11] COPY books-events-contract/pom.xml books-events-contract/
+#29 CACHED
+
+#30 [audit-service stage-1 8/8] COPY --from=build /hc/HealthCheck.class /hc/
+#30 CACHED
+
+#31 [demo-rest build  5/13] COPY demo-rest/pom.xml demo-rest/
+#31 DONE 0.1s
+
+#32 [audit-service] exporting to image
+#32 exporting layers done
+#32 exporting manifest sha256:5368f46a237f88ce078ec452f7b0582b1c5e1190261c7ddbdafa543e3826db7b done
+#32 exporting config sha256:958523c2759424deeec0dc3edc23974bf62facbed5ea552c271011fd15979611 done
+#32 exporting attestation manifest sha256:7d793a61abb6f985d32dda305d42289ccb27fcfcfa3a9d05ef7879938c72e895 0.0s done
+#32 exporting manifest list sha256:c849c18c09b5456f60f1447f17d67e3bb4d5da043e2dee12f409889c61e9bec7
+#32 exporting manifest list sha256:c849c18c09b5456f60f1447f17d67e3bb4d5da043e2dee12f409889c61e9bec7 0.0s done
+#32 naming to docker.io/books/audit-service:opt done
+#32 unpacking to docker.io/books/audit-service:opt 0.0s done
+#32 DONE 0.2s
+
+#33 [demo-rest build  6/13] RUN mvn -B -q -f books-api-contract/pom.xml dependency:go-offline  && mvn -B -q -f books-events-contract/pom.xml dependency:go-offline  && mvn -B -q -f demo-rest/pom.xml dependency:go-offline -DexcludeGroupIds=edu.rutmiit.demo
+#33 ...
+
+#34 [audit-service] resolving provenance for metadata file
+#34 DONE 0.0s
+
+#33 [demo-rest build  6/13] RUN mvn -B -q -f books-api-contract/pom.xml dependency:go-offline  && mvn -B -q -f books-events-contract/pom.xml dependency:go-offline  && mvn -B -q -f demo-rest/pom.xml dependency:go-offline -DexcludeGroupIds=edu.rutmiit.demo
+#33 DONE 94.6s
+
+#35 [demo-rest build  7/13] COPY books-api-contract/src books-api-contract/src
+#35 DONE 0.2s
+
+#36 [demo-rest build  8/13] COPY books-events-contract/src books-events-contract/src
+#36 DONE 0.1s
+
+#37 [demo-rest build  9/13] RUN mvn -B -q -f books-api-contract/pom.xml install -DskipTests  && mvn -B -q -f books-events-contract/pom.xml install -DskipTests
+#37 DONE 8.5s
+
+#38 [demo-rest build 10/13] COPY demo-rest/src demo-rest/src
+#38 DONE 0.1s
+
+#39 [demo-rest build 11/13] RUN mvn -B -q -f demo-rest/pom.xml package -DskipTests  && cp demo-rest/target/demo-rest-*.jar /app.jar  && java -Djarmode=tools -jar /app.jar extract --layers --destination /extracted
+#39 DONE 6.5s
+
+#40 [demo-rest build 12/13] COPY docker/healthcheck/HealthCheck.java /hc/
+#40 DONE 0.1s
+
+#41 [demo-rest build 13/13] RUN javac -d /hc /hc/HealthCheck.java
+#41 DONE 0.8s
+
+#20 [demo-rest stage-1 2/8] RUN addgroup -S app && adduser -S -G app -H -h /app app
+#20 CACHED
+
+#18 [demo-rest stage-1 3/8] WORKDIR /app
+#18 CACHED
+
+#42 [demo-rest stage-1 4/8] COPY --from=build /extracted/dependencies/ ./
+#42 DONE 0.2s
+
+#43 [demo-rest stage-1 5/8] COPY --from=build /extracted/spring-boot-loader/ ./
+#43 DONE 0.1s
+
+#44 [demo-rest stage-1 6/8] COPY --from=build /extracted/snapshot-dependencies/ ./
+#44 DONE 0.1s
+
+#45 [demo-rest stage-1 7/8] COPY --from=build /extracted/application/ ./
+#45 DONE 0.1s
+
+#46 [demo-rest stage-1 8/8] COPY --from=build /hc/HealthCheck.class /hc/
+#46 DONE 0.1s
+
+#47 [demo-rest] exporting to image
+#47 exporting layers
+#47 exporting layers 2.2s done
+#47 exporting manifest sha256:cafe0f12be9a12565077ab14cb91375f22ec4e25a668c694ada96ee375c51387 0.0s done
+#47 exporting config sha256:94eec97d72518a8d2ed3557c5f7ced02cbd956ebe3fe499332cabc8c3e94c45a 0.0s done
+#47 exporting attestation manifest sha256:72444f2198511cff725b3a3813fc191efa60b4d0b2d2480cce42795df9fd5bb9 0.0s done
+#47 exporting manifest list sha256:85bc0212ee30088260a4befd7217df97bb50008d32f3905ba1de3e94fa7ec00a
+#47 exporting manifest list sha256:85bc0212ee30088260a4befd7217df97bb50008d32f3905ba1de3e94fa7ec00a 0.0s done
+#47 naming to docker.io/books/demo-rest:opt done
+#47 unpacking to docker.io/books/demo-rest:opt
+#47 unpacking to docker.io/books/demo-rest:opt 0.5s done
+#47 DONE 2.9s
+
+#48 [demo-rest] resolving provenance for metadata file
+#48 DONE 0.0s
+ Image books/audit-service:opt Built 
+ Image books/demo-rest:opt Built 

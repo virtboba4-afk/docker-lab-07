@@ -1,0 +1,68 @@
+===== demo-rest
+$ docker top books-demo-rest-1 -o pid,user,args
+PID                 USER                COMMAND
+3662                _rpc                java -jar app.jar
+$ docker exec books-demo-rest-1 id
+uid=100(app) gid=101(app) groups=101(app)
+$ docker exec books-demo-rest-1 ls -ln /app /app/lib | head
+total 68
+-rw-r--r-- 1 0 0 54453 Dec 11 00:05 app.jar
+drwxr-xr-x 2 0 0 12288 Dec 11 00:05 lib
+total 81584
+-rw-r--r-- 1 0 0   172312 Aug 19  2025 HikariCP-7.0.2.jar
+-rw-r--r-- 1 0 0    30245 Aug  2  2025 accessors-smart-2.6.0.jar
+$ docker exec books-demo-rest-1 touch /app/app.jar
+touch: cannot touch '/app/app.jar': Permission denied
+exit=1
+$ docker inspect -f '{{.HostConfig.ReadonlyRootfs}} {{.HostConfig.Tmpfs}}' books-demo-rest-1
+true map[/tmp:size=64m]
+$ docker exec books-demo-rest-1 touch /etc/test
+touch: cannot touch '/etc/test': Read-only file system
+exit=1
+$ docker exec books-demo-rest-1 sh -c 'ls /tmp'  # куда пишет сервис
+total 4
+drwxrwxrwt 5 root root  100 Dec 11 00:20 .
+drwxr-xr-x 1 root root 4096 Dec 11 00:20 ..
+drwxr-xr-x 2 app  app    60 Dec 11 00:20 hsperfdata_app
+drwx------ 2 app  app    40 Dec 11 00:20 tomcat-docbase.8080.7183810777399693519
+drwx------ 3 app  app    60 Dec 11 00:20 tomcat.8080.1740821559198659559
+$ docker exec books-demo-rest-1 java -XX:+PrintFlagsFinal -version | grep MaxHeapSize; -XshowSettings:system
+    Provider: cgroupv2
+    Effective CPU Count: 16
+    Memory Limit: 256.00M
+   size_t MaxHeapSize                              = 201326592                                 {product} {ergonomic}
+
+===== audit-service
+$ docker top books-audit-service-1 -o pid,user,args
+PID                 USER                COMMAND
+3594                _rpc                java -jar app.jar
+$ docker exec books-audit-service-1 id
+uid=100(app) gid=101(app) groups=101(app)
+$ docker exec books-audit-service-1 ls -ln /app /app/lib | head
+total 20
+-rw-r--r-- 1 0 0 15809 Dec 11 00:01 app.jar
+drwxr-xr-x 2 0 0  4096 Dec 11 00:01 lib
+total 28828
+-rw-r--r-- 1 0 0  177206 May 30  2024 HdrHistogram-2.2.2.jar
+-rw-r--r-- 1 0 0   29779 Dec 15  2015 LatencyUtils-2.0.3.jar
+$ docker exec books-audit-service-1 touch /app/app.jar
+touch: cannot touch '/app/app.jar': Permission denied
+exit=1
+$ docker inspect -f '{{.HostConfig.ReadonlyRootfs}} {{.HostConfig.Tmpfs}}' books-audit-service-1
+true map[/tmp:size=64m]
+$ docker exec books-audit-service-1 touch /etc/test
+touch: cannot touch '/etc/test': Read-only file system
+exit=1
+$ docker exec books-audit-service-1 sh -c 'ls /tmp'  # куда пишет сервис
+total 4
+drwxrwxrwt 5 root root  100 Dec 11 00:20 .
+drwxr-xr-x 1 root root 4096 Dec 11 00:20 ..
+drwxr-xr-x 2 app  app    60 Dec 11 00:20 hsperfdata_app
+drwx------ 2 app  app    40 Dec 11 00:20 tomcat-docbase.8081.16246542693879288469
+drwx------ 3 app  app    60 Dec 11 00:20 tomcat.8081.849914534739338429
+$ docker exec books-audit-service-1 java -XX:+PrintFlagsFinal -version | grep MaxHeapSize; -XshowSettings:system
+    Provider: cgroupv2
+    Effective CPU Count: 16
+    Memory Limit: 256.00M
+   size_t MaxHeapSize                              = 201326592                                 {product} {ergonomic}
+

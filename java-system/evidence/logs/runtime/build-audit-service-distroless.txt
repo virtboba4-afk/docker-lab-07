@@ -1,0 +1,57 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.50kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.4s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for gcr.io/distroless/java21-debian12:nonroot
+#4 DONE 0.8s
+
+#5 [internal] load metadata for docker.io/books/audit-service-build:latest
+#5 DONE 1.7s
+
+#6 [distroless 1/7] FROM gcr.io/distroless/java21-debian12:nonroot@sha256:7e37784d94dccbf5ccb195c73b295f5ad00cd266512dfbac12eb9c3c28f8077d
+#6 resolve gcr.io/distroless/java21-debian12:nonroot@sha256:7e37784d94dccbf5ccb195c73b295f5ad00cd266512dfbac12eb9c3c28f8077d 0.0s done
+#6 DONE 0.1s
+
+#7 [build 1/1] FROM docker.io/books/audit-service-build:latest@sha256:3f7af40a93fa2e83f09bb4e0ead36fab6c068d5ce8291e86265879030339d5d9
+#7 resolve docker.io/books/audit-service-build:latest@sha256:3f7af40a93fa2e83f09bb4e0ead36fab6c068d5ce8291e86265879030339d5d9 0.0s done
+#7 CACHED
+
+#8 [distroless 2/7] WORKDIR /app
+#8 CACHED
+
+#9 [distroless 3/7] COPY --from=build /extracted/dependencies/ ./
+#9 DONE 0.2s
+
+#10 [distroless 4/7] COPY --from=build /extracted/spring-boot-loader/ ./
+#10 DONE 0.1s
+
+#11 [distroless 5/7] COPY --from=build /extracted/snapshot-dependencies/ ./
+#11 DONE 0.1s
+
+#12 [distroless 6/7] COPY --from=build /extracted/application/ ./
+#12 DONE 0.1s
+
+#13 [distroless 7/7] COPY --from=build /hc/HealthCheck.class /hc/
+#13 DONE 0.1s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.8s done
+#14 exporting manifest sha256:69f1e405d0a54af94e82b31fb773e4b32b7d61ba8c28cf5443dffbe2fbc4dd6b 0.0s done
+#14 exporting config sha256:fe3102fd4301b6ed7be27898da3d91281f698c8e383170409994b5653ed8b680 0.0s done
+#14 exporting attestation manifest sha256:40da074e6e61084a43bb2aa8a42fee949279e8b2c7edcd0eb996832a2b9e0a93 0.0s done
+#14 exporting manifest list sha256:a53af391266c2f24176d6e73a9d9aa7c14e829800c28cd048bd52c266844c717 0.0s done
+#14 naming to docker.io/books/audit-service:rt-distroless
+#14 naming to docker.io/books/audit-service:rt-distroless done
+#14 unpacking to docker.io/books/audit-service:rt-distroless
+#14 unpacking to docker.io/books/audit-service:rt-distroless 0.3s done
+#14 DONE 1.3s

@@ -1,0 +1,17 @@
+===== Данные RabbitMQ переживают пересоздание контейнеров
+POST -> HTTP 201
+$ rabbitmqctl list_queues
+q.audit.events	1
+$ docker compose down   (без -v)
+ Network books_frontend Removing 
+ Network books_backend Removed 
+ Network books_frontend Removed 
+$ docker volume ls | grep books
+local     books_rabbitmq-data
+$ docker compose up -d   → все healthy за 13378 ms
+SERVICE         STATUS
+audit-service   Up 6 seconds (healthy)
+demo-rest       Up 6 seconds (healthy)
+rabbitmq        Up 13 seconds (healthy)
+$ журнал audit-service после пересоздания
+"description":"Создан автор «survive-recreate Volume» (национальность: null)"

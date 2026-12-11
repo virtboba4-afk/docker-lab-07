@@ -1,0 +1,16 @@
+===== read-only БЕЗ tmpfs /tmp
+$ docker run --read-only --network books_backend -e SPRING_RABBITMQ_HOST=rabbitmq ... books/demo-rest:opt
+status: exited exit=1
+Picked up JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=75 -Djava.io.tmpdir=/tmp
+2026-12-11T00:20:44.797Z  WARN 1 --- [demo-rest] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
+org.springframework.context.ApplicationContextException: Unable to start web server
+Caused by: org.springframework.boot.web.server.WebServerException: Unable to create tempDir. java.io.tmpdir is set to /tmp
+Caused by: java.nio.file.FileSystemException: /tmp/tomcat.8080.2065476079270497001: Read-only file system
+
+===== нагрузка при лимите 256 MB: 3000 запросов (300 POST + 2700 GET)
+NAME                    MEM USAGE / LIMIT   MEM %
+books-demo-rest-1       214MiB / 256MiB     83.59%
+books-audit-service-1   160.8MiB / 256MiB   62.81%
+demo-rest: OOMKilled=false RestartCount=0 Health=healthy MemoryLimit=268435456
+audit-service: OOMKilled=false RestartCount=0 Health=healthy MemoryLimit=268435456
+"totalEntries":300

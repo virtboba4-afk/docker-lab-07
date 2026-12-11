@@ -1,0 +1,65 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.50kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.4s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/books/audit-service-build:latest
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#5 DONE 0.3s
+
+#4 [internal] load metadata for docker.io/books/audit-service-build:latest
+#4 DONE 2.3s
+
+#6 [build 1/1] FROM docker.io/books/audit-service-build:latest@sha256:3f7af40a93fa2e83f09bb4e0ead36fab6c068d5ce8291e86265879030339d5d9
+#6 resolve docker.io/books/audit-service-build:latest@sha256:3f7af40a93fa2e83f09bb4e0ead36fab6c068d5ce8291e86265879030339d5d9 0.0s done
+#6 DONE 0.0s
+
+#7 [alpine 1/8] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#7 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#7 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 0.0s done
+#7 DONE 0.1s
+
+#6 [build 1/1] FROM docker.io/books/audit-service-build:latest@sha256:3f7af40a93fa2e83f09bb4e0ead36fab6c068d5ce8291e86265879030339d5d9
+#6 DONE 0.3s
+
+#8 [alpine 4/8] COPY --from=build /extracted/dependencies/ ./
+#8 CACHED
+
+#9 [alpine 2/8] RUN addgroup -S app && adduser -S -G app -H -h /app app
+#9 CACHED
+
+#10 [alpine 3/8] WORKDIR /app
+#10 CACHED
+
+#11 [alpine 5/8] COPY --from=build /extracted/spring-boot-loader/ ./
+#11 CACHED
+
+#12 [alpine 6/8] COPY --from=build /extracted/snapshot-dependencies/ ./
+#12 CACHED
+
+#13 [alpine 7/8] COPY --from=build /extracted/application/ ./
+#13 CACHED
+
+#14 [alpine 8/8] COPY --from=build /hc/HealthCheck.class /hc/
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:f5722dccbe3d3de47ea2fce78ad1012069f4e2d92aacb7dd40cb11295be0254c 0.0s done
+#15 exporting config sha256:eca601a357dea431733bf5ed6473a547bd051a549e79e347d0ff0fd0d974beff
+#15 exporting config sha256:eca601a357dea431733bf5ed6473a547bd051a549e79e347d0ff0fd0d974beff 0.0s done
+#15 exporting attestation manifest sha256:4361f3600b28371b671725f1fd86d93a3bc161d86d98a8ac338ef3bc1c59ef8c 0.0s done
+#15 exporting manifest list sha256:f3ded11a94f7b52a0a2c7d17646cc0d7e33e53afe2f8bd99dc3ce8afa8a0d69d 0.0s done
+#15 naming to docker.io/books/audit-service:rt-alpine done
+#15 unpacking to docker.io/books/audit-service:rt-alpine 0.0s done
+#15 DONE 0.2s

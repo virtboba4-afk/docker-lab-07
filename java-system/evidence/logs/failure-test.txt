@@ -1,0 +1,56 @@
+===== Сети и порты
+SERVICE         STATUS                    PORTS
+audit-service   Up 3 minutes (healthy)    8081/tcp
+demo-rest       Up 3 minutes (healthy)    127.0.0.1:8080->8080/tcp
+rabbitmq        Up 24 minutes (healthy)   4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+books_frontend: books-demo-rest-1 
+books_backend: books-audit-service-1 books-rabbitmq-1 books-demo-rest-1 
+$ curl localhost:8081 (audit) -> 000
+$ curl localhost:15672 (rabbit UI) -> 000
+$ docker compose exec demo-rest getent hosts rabbitmq audit-service
+172.22.0.2        rabbitmq  rabbitmq
+172.22.0.3        audit-service  audit-service
+
+===== Исходное состояние
+SERVICE         STATUS
+audit-service   Up 3 minutes (healthy)
+demo-rest       Up 3 minutes (healthy)
+rabbitmq        Up 24 minutes (healthy)
+"totalEntries":300
+
+===== Отказ 1: остановлен audit-service
+SERVICE     STATUS
+demo-rest   Up 3 minutes (healthy)
+rabbitmq    Up 24 minutes (healthy)
+POST /api/authors -> HTTP 201 за 0.214099s
+POST /api/authors -> HTTP 201 за 0.217714s
+$ очередь q.audit.events в RabbitMQ:
+q.audit.events.dlq	0
+q.audit.events	2
+audit-service снова healthy через 7 s
+"totalEntries":2
+2026-12-11T00:23:47.426Z  INFO 1 --- [audit-service] [ntContainer#0-1] e.r.d.a.listener.AuditEventListener      : [AUDIT #1] author.created | Создан автор «during-audit-down-1 Fail» (национальность: null)
+2026-12-11T00:23:47.428Z  INFO 1 --- [audit-service] [ntContainer#0-1] e.r.d.a.listener.AuditEventListener      : [AUDIT #2] author.created | Создан автор «during-audit-down-2 Fail» (национальность: null)
+$ очередь после восстановления:
+q.audit.events.dlq	0
+q.audit.events	0
+
+===== Отказ 2: остановлен rabbitmq
+POST /api/authors -> HTTP 201 за 5.216429s
+2026-12-11T00:24:02.837Z ERROR 1 --- [demo-rest] [io-8080-exec-15] e.r.d.d.event.AuthorEventPublisher       : Не удалось отправить событие author.created: java.net.UnknownHostException: rabbitmq: Try again
+ждём, пока healthcheck audit-service заметит отказ брокера...
+SERVICE         STATUS
+audit-service   Up About a minute (unhealthy)
+demo-rest       Up 4 minutes (healthy)
+$ GET /actuator/health (audit-service)
+wget: server returned error: HTTP/1.1 503 
+
+система снова healthy через 15 s
+SERVICE         STATUS
+audit-service   Up About a minute (healthy)
+demo-rest       Up 5 minutes (healthy)
+rabbitmq        Up 15 seconds (healthy)
+POST /api/authors -> HTTP 201 за 0.215730s
+"totalEntries":3
+2026-12-11T00:23:47.428Z  INFO 1 --- [audit-service] [ntContainer#0-1] e.r.d.a.listener.AuditEventListener      : [AUDIT #2] author.created | Создан автор «during-audit-down-2 Fail» (национальность: null)
+2026-12-11T00:25:22.051Z  INFO 1 --- [audit-service] [ntContainer#0-5] e.r.d.a.listener.AuditEventListener      : [AUDIT #3] author.created | Создан автор «after-rabbit-up Fail» (национальность: null)

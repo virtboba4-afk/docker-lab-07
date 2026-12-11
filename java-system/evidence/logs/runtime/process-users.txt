@@ -1,0 +1,4 @@
+rt-alpine: uid=100 Config.User=app
+rt-ubuntu: uid=999 Config.User=app
+rt-distroless: uid=65532 Config.User=nonroot
+rt-jlink: uid=100 Config.User=app

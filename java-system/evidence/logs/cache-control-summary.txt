@@ -1,0 +1,29 @@
+===== Контрольный эксперимент: правка исходника demo-rest при разном порядке инструкций
+### demo-rest/Dockerfile: правка одной строки: 10699 ms (rc=0)
+REBUILT   DONE 0.1s  [build 10/13] COPY demo-rest/src demo-rest/src
+REBUILT   DONE 6.5s  [build 11/13] RUN mvn -B -q -f demo-rest/pom.xml package -DskipTests  && cp demo-rest/target/demo-rest-*.jar /
+REBUILT   DONE 0.1s  [build 12/13] COPY docker/healthcheck/HealthCheck.java /hc/
+REBUILT   DONE 0.9s  [build 13/13] RUN javac -d /hc /hc/HealthCheck.java
+CACHED       CACHED  [stage-1 4/8] COPY --from=build /extracted/dependencies/ ./
+CACHED       CACHED  [stage-1 2/8] RUN addgroup -S app && adduser -S -G app -H -h /app app
+CACHED       CACHED  [stage-1 3/8] WORKDIR /app
+CACHED       CACHED  [stage-1 5/8] COPY --from=build /extracted/spring-boot-loader/ ./
+CACHED       CACHED  [stage-1 6/8] COPY --from=build /extracted/snapshot-dependencies/ ./
+REBUILT   DONE 0.1s  [stage-1 7/8] COPY --from=build /extracted/application/ ./
+REBUILT   DONE 0.1s  [stage-1 8/8] COPY --from=build /hc/HealthCheck.class /hc/
+
+### demo-rest/Dockerfile.badorder: правка одной строки: 386408 ms (rc=0)
+REBUILT   DONE 0.7s  [build 10/10] RUN javac -d /hc /hc/HealthCheck.java
+CACHED       CACHED  [stage-1 2/8] RUN addgroup -S app && adduser -S -G app -H -h /app app
+CACHED       CACHED  [stage-1 3/8] WORKDIR /app
+REBUILT   DONE 0.2s  [stage-1 4/8] COPY --from=build /extracted/dependencies/ ./
+REBUILT   DONE 0.1s  [stage-1 5/8] COPY --from=build /extracted/spring-boot-loader/ ./
+REBUILT   DONE 0.1s  [stage-1 6/8] COPY --from=build /extracted/snapshot-dependencies/ ./
+REBUILT   DONE 0.1s  [stage-1 7/8] COPY --from=build /extracted/application/ ./
+REBUILT   DONE 0.1s  [stage-1 8/8] COPY --from=build /hc/HealthCheck.class /hc/
+
+===== Файл вне исходников (README.md), наивный Dockerfile с COPY . .
+### naive без .dockerignore: правка README.md: 74319 ms (rc=0)
+
+### naive с .dockerignore: правка README.md: 1408 ms (rc=0)
+

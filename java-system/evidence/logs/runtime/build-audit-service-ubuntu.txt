@@ -1,0 +1,63 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.50kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.4s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/books/audit-service-build:latest
+#4 ...
+
+#5 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#5 DONE 0.3s
+
+#4 [internal] load metadata for docker.io/books/audit-service-build:latest
+#4 DONE 1.7s
+
+#6 [ubuntu 1/8] FROM docker.io/library/eclipse-temurin:21-jre@sha256:deee19a121792ea973a52def16ed7c845f981a594df0d6a2720023b0d1ea256b
+#6 resolve docker.io/library/eclipse-temurin:21-jre@sha256:deee19a121792ea973a52def16ed7c845f981a594df0d6a2720023b0d1ea256b 0.1s done
+#6 DONE 0.1s
+
+#7 [build 1/1] FROM docker.io/books/audit-service-build:latest@sha256:3f7af40a93fa2e83f09bb4e0ead36fab6c068d5ce8291e86265879030339d5d9
+#7 resolve docker.io/books/audit-service-build:latest@sha256:3f7af40a93fa2e83f09bb4e0ead36fab6c068d5ce8291e86265879030339d5d9
+#7 resolve docker.io/books/audit-service-build:latest@sha256:3f7af40a93fa2e83f09bb4e0ead36fab6c068d5ce8291e86265879030339d5d9 0.1s done
+#7 DONE 0.1s
+
+#8 [ubuntu 2/8] RUN groupadd -r app && useradd -r -g app -d /app -M app
+#8 CACHED
+
+#9 [ubuntu 4/8] COPY --from=build /extracted/dependencies/ ./
+#9 CACHED
+
+#10 [ubuntu 5/8] COPY --from=build /extracted/spring-boot-loader/ ./
+#10 CACHED
+
+#11 [ubuntu 7/8] COPY --from=build /extracted/application/ ./
+#11 CACHED
+
+#12 [ubuntu 3/8] WORKDIR /app
+#12 CACHED
+
+#13 [ubuntu 6/8] COPY --from=build /extracted/snapshot-dependencies/ ./
+#13 CACHED
+
+#14 [ubuntu 8/8] COPY --from=build /hc/HealthCheck.class /hc/
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:e365dbfd0a0a3f1db2ff35e75d870476d4cefb97e2b6fee81748e084aad47890 0.0s done
+#15 exporting config sha256:cd8861b1996c992525c42082edb5738080a9d27de2ddb107625f89c5aa53dca4 0.0s done
+#15 exporting attestation manifest sha256:1accc0046bbe8031c08c6b2d4943baf89255b3527e890f29c1b7ecff07a4bb43
+#15 exporting attestation manifest sha256:1accc0046bbe8031c08c6b2d4943baf89255b3527e890f29c1b7ecff07a4bb43 0.0s done
+#15 exporting manifest list sha256:b0532624092f3db4779bfb8e292c4ce6f03c345b8edafb1b4930ca342c0769f8 0.0s done
+#15 naming to docker.io/books/audit-service:rt-ubuntu done
+#15 unpacking to docker.io/books/audit-service:rt-ubuntu
+#15 unpacking to docker.io/books/audit-service:rt-ubuntu 0.3s done
+#15 DONE 0.5s

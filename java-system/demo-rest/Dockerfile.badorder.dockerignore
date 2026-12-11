@@ -1,0 +1,10 @@
+# Контекст сборки demo-rest — корень java-system, но в builder попадает только нужное.
+# Белый список: всё исключено, разрешены pom.xml и main-исходники нужных модулей.
+**
+!books-api-contract/pom.xml
+!books-api-contract/src/main/**
+!books-events-contract/pom.xml
+!books-events-contract/src/main/**
+!demo-rest/pom.xml
+!demo-rest/src/main/**
+!docker/healthcheck/**

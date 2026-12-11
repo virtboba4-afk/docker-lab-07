@@ -1,0 +1,53 @@
+### cache/order-Dockerfile.txt
+CACHED        CACHED  [build  5/13] COPY demo-rest/pom.xml demo-rest/
+CACHED        CACHED  [build  2/13] WORKDIR /src
+CACHED        CACHED  [build  3/13] COPY books-api-contract/pom.xml books-api-contract/
+CACHED        CACHED  [build  7/13] COPY books-api-contract/src books-api-contract/src
+CACHED        CACHED  [build  8/13] COPY books-events-contract/src books-events-contract/src
+CACHED        CACHED  [build  4/13] COPY books-events-contract/pom.xml books-events-contract/
+CACHED        CACHED  [build  6/13] RUN mvn -B -q -f books-api-contract/pom.xml dependency:go-offline  && mvn -B -q -f books-events-contract/p
+CACHED        CACHED  [build  9/13] RUN mvn -B -q -f books-api-contract/pom.xml install -DskipTests  && mvn -B -q -f books-events-contract/pom
+REBUILT    DONE 0.1s  [build 10/13] COPY demo-rest/src demo-rest/src
+REBUILT    DONE 6.5s  [build 11/13] RUN mvn -B -q -f demo-rest/pom.xml package -DskipTests  && cp demo-rest/target/demo-rest-*.jar /app.jar  &
+REBUILT    DONE 0.1s  [build 12/13] COPY docker/healthcheck/HealthCheck.java /hc/
+REBUILT    DONE 0.9s  [build 13/13] RUN javac -d /hc /hc/HealthCheck.java
+CACHED        CACHED  [stage-1 4/8] COPY --from=build /extracted/dependencies/ ./
+CACHED        CACHED  [stage-1 2/8] RUN addgroup -S app && adduser -S -G app -H -h /app app
+CACHED        CACHED  [stage-1 3/8] WORKDIR /app
+CACHED        CACHED  [stage-1 5/8] COPY --from=build /extracted/spring-boot-loader/ ./
+CACHED        CACHED  [stage-1 6/8] COPY --from=build /extracted/snapshot-dependencies/ ./
+REBUILT    DONE 0.1s  [stage-1 7/8] COPY --from=build /extracted/application/ ./
+REBUILT    DONE 0.1s  [stage-1 8/8] COPY --from=build /hc/HealthCheck.class /hc/
+
+### cache/order-Dockerfile.badorder.txt
+CACHED        CACHED  [build  2/10] WORKDIR /src
+CACHED        CACHED  [build  3/10] COPY books-api-contract books-api-contract
+CACHED        CACHED  [build  4/10] COPY books-events-contract books-events-contract
+REBUILT    DONE 0.1s  [build  5/10] COPY demo-rest demo-rest
+REBUILT  DONE 367.5s  [build  6/10] RUN mvn -B -q -f books-api-contract/pom.xml dependency:go-offline  && mvn -B -q -f books-events-contract/p
+REBUILT    DONE 7.1s  [build  7/10] RUN mvn -B -q -f books-api-contract/pom.xml install -DskipTests  && mvn -B -q -f books-events-contract/pom
+REBUILT    DONE 4.8s  [build  8/10] RUN mvn -B -q -f demo-rest/pom.xml package -DskipTests  && cp demo-rest/target/demo-rest-*.jar /app.jar  &
+REBUILT    DONE 0.1s  [build  9/10] COPY docker/healthcheck/HealthCheck.java /hc/
+REBUILT    DONE 0.7s  [build 10/10] RUN javac -d /hc /hc/HealthCheck.java
+CACHED        CACHED  [stage-1 2/8] RUN addgroup -S app && adduser -S -G app -H -h /app app
+CACHED        CACHED  [stage-1 3/8] WORKDIR /app
+REBUILT    DONE 0.2s  [stage-1 4/8] COPY --from=build /extracted/dependencies/ ./
+REBUILT    DONE 0.1s  [stage-1 5/8] COPY --from=build /extracted/spring-boot-loader/ ./
+REBUILT    DONE 0.1s  [stage-1 6/8] COPY --from=build /extracted/snapshot-dependencies/ ./
+REBUILT    DONE 0.1s  [stage-1 7/8] COPY --from=build /extracted/application/ ./
+REBUILT    DONE 0.1s  [stage-1 8/8] COPY --from=build /hc/HealthCheck.class /hc/
+
+### cache/readme-without-dockerignore.txt
+CACHED        CACHED  [2/4] WORKDIR /app
+REBUILT    DONE 0.2s  [3/4] COPY . .
+REBUILT   DONE 62.9s  [4/4] RUN mvn -B install -DskipTests -pl demo-rest -am
+
+### cache/readme-with-dockerignore.txt
+CACHED        CACHED  [2/4] WORKDIR /app
+CACHED        CACHED  [3/4] COPY . .
+CACHED        CACHED  [4/4] RUN mvn -B install -DskipTests -pl demo-rest -am
+
+### demo-rest/Dockerfile: правка одной строки: 10699 ms (rc=0)
+### demo-rest/Dockerfile.badorder: правка одной строки: 386408 ms (rc=0)
+### naive без .dockerignore: правка README.md: 74319 ms (rc=0)
+### naive с .dockerignore: правка README.md: 1408 ms (rc=0)

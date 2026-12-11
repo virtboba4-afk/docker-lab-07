@@ -1,0 +1,15 @@
+219M	/root/.m2/repository
+83M	/app
+294M	/opt/java/openjdk
+11M	/usr/share/maven
+aopalliance
+ch
+com
+commons-codec
+commons-io
+commons-logging
+edu
+io
+jakarta
+javax
+282

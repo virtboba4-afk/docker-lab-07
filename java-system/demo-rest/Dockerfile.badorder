@@ -1,0 +1,30 @@
+# syntax=docker/dockerfile:1
+# Задание 3, контрольный эксперимент: тот же Dockerfile, что demo-rest/Dockerfile,
+# но исходники копируются ДО загрузки зависимостей. Любая правка кода сбрасывает кеш go-offline.
+FROM maven:3.9.11-eclipse-temurin-21 AS build
+WORKDIR /src
+COPY books-api-contract books-api-contract
+COPY books-events-contract books-events-contract
+COPY demo-rest demo-rest
+RUN mvn -B -q -f books-api-contract/pom.xml dependency:go-offline \
+ && mvn -B -q -f books-events-contract/pom.xml dependency:go-offline \
+ && mvn -B -q -f demo-rest/pom.xml dependency:go-offline -DexcludeGroupIds=edu.rutmiit.demo
+RUN mvn -B -q -f books-api-contract/pom.xml install -DskipTests \
+ && mvn -B -q -f books-events-contract/pom.xml install -DskipTests
+RUN mvn -B -q -f demo-rest/pom.xml package -DskipTests \
+ && cp demo-rest/target/demo-rest-*.jar /app.jar \
+ && java -Djarmode=tools -jar /app.jar extract --layers --destination /extracted
+COPY docker/healthcheck/HealthCheck.java /hc/
+RUN javac -d /hc /hc/HealthCheck.java
+
+FROM eclipse-temurin:21-jre-alpine
+RUN addgroup -S app && adduser -S -G app -H -h /app app
+WORKDIR /app
+COPY --from=build /extracted/dependencies/ ./
+COPY --from=build /extracted/spring-boot-loader/ ./
+COPY --from=build /extracted/snapshot-dependencies/ ./
+COPY --from=build /extracted/application/ ./
+COPY --from=build /hc/HealthCheck.class /hc/
+USER app
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]

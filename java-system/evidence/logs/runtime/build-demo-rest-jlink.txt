@@ -1,0 +1,85 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.50kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.7s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/eclipse-temurin:21-jdk-alpine
+#4 DONE 0.3s
+
+#5 [internal] load metadata for docker.io/books/demo-rest-build:latest
+#5 ...
+
+#6 [internal] load metadata for docker.io/library/alpine:3.20
+#6 DONE 1.3s
+
+#5 [internal] load metadata for docker.io/books/demo-rest-build:latest
+#5 DONE 1.9s
+
+#7 [build 1/1] FROM docker.io/books/demo-rest-build:latest@sha256:9899a3d11f3f2df87e11396f3a1c1e0026fc6e6b05985fc37cc02c1e8783e2cb
+#7 resolve docker.io/books/demo-rest-build:latest@sha256:9899a3d11f3f2df87e11396f3a1c1e0026fc6e6b05985fc37cc02c1e8783e2cb 0.0s done
+#7 CACHED
+
+#8 [jlink 1/9] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#8 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.1s done
+#8 CACHED
+
+#9 [jre-builder 1/4] FROM docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13
+#9 resolve docker.io/library/eclipse-temurin:21-jdk-alpine@sha256:c07bb82e004a166b5d3d63b84ad70e2e822f228505e2e0c0b8dfdc2890d22f13 0.1s done
+#9 DONE 0.3s
+
+#10 [jlink 2/9] RUN addgroup -S app && adduser -S -G app -H -h /app app
+#10 DONE 0.5s
+
+#11 [jre-builder 2/4] COPY --from=build /extracted /extracted
+#11 DONE 0.5s
+
+#12 [jre-builder 3/4] COPY --from=build /hc /hc
+#12 DONE 0.1s
+
+#13 [jre-builder 4/4] RUN cd /extracted  && jdeps --ignore-missing-deps --multi-release 21 -q --print-module-deps       --class-path 'dependencies/lib/*:snapshot-dependencies/lib/*'       application/app.jar /hc/HealthCheck.class > /modules.txt  && echo "jdeps: $(cat /modules.txt)"  && jlink --add-modules "$(cat /modules.txt),jdk.crypto.ec,jdk.localedata,jdk.management.agent"       --strip-debug --no-man-pages --no-header-files --compress=zip-6 --output /jre  && du -sh /jre
+#13 4.820 jdeps: java.base,java.compiler,java.desktop,java.instrument,java.management,java.naming,java.net.http,java.prefs,java.rmi,java.scripting,java.security.jgss,java.security.sasl,java.sql,jdk.jfr,jdk.unsupported
+#13 12.90 72M	/jre
+#13 DONE 12.9s
+
+#14 [jlink 3/9] COPY --from=jre-builder /jre /opt/jre
+#14 DONE 0.2s
+
+#15 [jlink 4/9] WORKDIR /app
+#15 DONE 0.1s
+
+#16 [jlink 5/9] COPY --from=build /extracted/dependencies/ ./
+#16 DONE 0.4s
+
+#17 [jlink 6/9] COPY --from=build /extracted/spring-boot-loader/ ./
+#17 DONE 0.1s
+
+#18 [jlink 7/9] COPY --from=build /extracted/snapshot-dependencies/ ./
+#18 DONE 0.1s
+
+#19 [jlink 8/9] COPY --from=build /extracted/application/ ./
+#19 DONE 0.1s
+
+#20 [jlink 9/9] COPY --from=build /hc/HealthCheck.class /hc/
+#20 DONE 0.1s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 2.5s done
+#21 exporting manifest sha256:47025face27c599e18d822cd056f8bf19a5fa649ddd28608f31850188c91481f
+#21 exporting manifest sha256:47025face27c599e18d822cd056f8bf19a5fa649ddd28608f31850188c91481f 0.2s done
+#21 exporting config sha256:0c4a835cfc34c76987a3dedbeee793583f27b3a5f707f9b762e84d0990486cf4
+#21 exporting config sha256:0c4a835cfc34c76987a3dedbeee793583f27b3a5f707f9b762e84d0990486cf4 0.0s done
+#21 exporting attestation manifest sha256:55b4a23078fb7e9e3e92c1f13717f9028a87afc1bf4c96eb1d3c00684b0bdfe3 0.0s done
+#21 exporting manifest list sha256:290b6287eb69f33252adcb11354a59660e170fcbd2454e93ca69fdf0b72d5774 0.0s done
+#21 naming to docker.io/books/demo-rest:rt-jlink done
+#21 unpacking to docker.io/books/demo-rest:rt-jlink
+#21 unpacking to docker.io/books/demo-rest:rt-jlink 1.4s done
+#21 DONE 4.1s

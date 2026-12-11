@@ -1,0 +1,64 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.50kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.4s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/books/demo-rest-build:latest
+#4 ...
+
+#5 [internal] load metadata for gcr.io/distroless/java21-debian12:nonroot
+#5 DONE 0.7s
+
+#4 [internal] load metadata for docker.io/books/demo-rest-build:latest
+#4 DONE 1.7s
+
+#6 [distroless 1/7] FROM gcr.io/distroless/java21-debian12:nonroot@sha256:7e37784d94dccbf5ccb195c73b295f5ad00cd266512dfbac12eb9c3c28f8077d
+#6 resolve gcr.io/distroless/java21-debian12:nonroot@sha256:7e37784d94dccbf5ccb195c73b295f5ad00cd266512dfbac12eb9c3c28f8077d 0.1s done
+#6 DONE 0.1s
+
+#7 [build 1/1] FROM docker.io/books/demo-rest-build:latest@sha256:9899a3d11f3f2df87e11396f3a1c1e0026fc6e6b05985fc37cc02c1e8783e2cb
+#7 resolve docker.io/books/demo-rest-build:latest@sha256:9899a3d11f3f2df87e11396f3a1c1e0026fc6e6b05985fc37cc02c1e8783e2cb
+#7 resolve docker.io/books/demo-rest-build:latest@sha256:9899a3d11f3f2df87e11396f3a1c1e0026fc6e6b05985fc37cc02c1e8783e2cb 0.1s done
+#7 CACHED
+
+#6 [distroless 1/7] FROM gcr.io/distroless/java21-debian12:nonroot@sha256:7e37784d94dccbf5ccb195c73b295f5ad00cd266512dfbac12eb9c3c28f8077d
+#6 DONE 1.1s
+
+#8 [distroless 2/7] WORKDIR /app
+#8 DONE 0.0s
+
+#9 [distroless 3/7] COPY --from=build /extracted/dependencies/ ./
+#9 DONE 0.4s
+
+#10 [distroless 4/7] COPY --from=build /extracted/spring-boot-loader/ ./
+#10 DONE 0.1s
+
+#11 [distroless 5/7] COPY --from=build /extracted/snapshot-dependencies/ ./
+#11 DONE 0.1s
+
+#12 [distroless 6/7] COPY --from=build /extracted/application/ ./
+#12 DONE 0.1s
+
+#13 [distroless 7/7] COPY --from=build /hc/HealthCheck.class /hc/
+#13 DONE 0.1s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 2.7s done
+#14 exporting manifest sha256:50ddd37167ea1e3c29221a4d7d4a6ee0dc86b80adf16562fc804fa48c7ffc2f0 0.0s done
+#14 exporting config sha256:cab26df964012acb9fa20b7e0ec793b376f8f5e8f44accbf9ad78a9278532f7b 0.0s done
+#14 exporting attestation manifest sha256:82e40198baf1e98aafc5ff6f920835d7a9a7f9669cd4216a2986c57d8d211dcb 0.0s done
+#14 exporting manifest list sha256:4760d69948aa45e5d2325a9fac884774cf5362284564718857d1aa8e6a2b9850
+#14 exporting manifest list sha256:4760d69948aa45e5d2325a9fac884774cf5362284564718857d1aa8e6a2b9850 0.0s done
+#14 naming to docker.io/books/demo-rest:rt-distroless done
+#14 unpacking to docker.io/books/demo-rest:rt-distroless
+#14 unpacking to docker.io/books/demo-rest:rt-distroless 1.1s done
+#14 DONE 4.0s

@@ -18,10 +18,13 @@ var version = getEnv("APP_VERSION", "1.0.0")
 
 var startTime = time.Now()
 
+var hostname, _ = os.Hostname()
+
 type HealthResponse struct {
 	Status  string `json:"status"`
 	Version string `json:"version"`
 	Uptime  int64  `json:"uptime_seconds"`
+	Pod     string `json:"pod"` // 1.0.1: имя Pod/контейнера — видно, какая реплика ответила
 }
 
 type MetricsResponse struct {
@@ -72,6 +75,7 @@ func healthHandler(c *gin.Context) {
 		Status:  "healthy",
 		Version: version,
 		Uptime:  int64(time.Since(startTime).Seconds()),
+		Pod:     hostname,
 	})
 }
 
